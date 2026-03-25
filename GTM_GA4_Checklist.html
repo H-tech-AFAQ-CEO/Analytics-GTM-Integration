@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTM + GA4 Checklist — Istanbul</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f0f4f8; padding: 24px; color: #1a1a1a; }
+  h1 { font-size: 22px; color: #1B2A4A; margin-bottom: 4px; }
+  .subtitle { color: #6C757D; font-size: 13px; margin-bottom: 20px; }
+  .phase { background: white; border-radius: 10px; margin-bottom: 16px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .phase-header { padding: 12px 16px; font-weight: bold; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .phase-header .badge { background: rgba(255,255,255,0.25); border-radius: 20px; padding: 2px 10px; font-size: 12px; }
+  .p1 .phase-header { background: #1B2A4A; color: white; }
+  .p2 .phase-header { background: #0E7C7B; color: white; }
+  .p3 .phase-header { background: #5B4FCF; color: white; }
+  .p4 .phase-header { background: #C0560A; color: white; }
+  .p5 .phase-header { background: #1a7a3c; color: white; }
+  .items { padding: 8px 0; }
+  .item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 16px; border-bottom: 1px solid #f0f0f0; transition: background 0.15s; }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: #f8fafc; }
+  .item input[type=checkbox] { width: 18px; height: 18px; margin-top: 2px; cursor: pointer; accent-color: #0E7C7B; flex-shrink: 0; }
+  .item label { font-size: 13.5px; line-height: 1.5; cursor: pointer; flex: 1; }
+  .item label .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; margin-left: 6px; font-weight: bold; vertical-align: middle; }
+  .tag-code { background: #e8f4f8; color: #0E7C7B; }
+  .tag-gtm  { background: #fff3e0; color: #C0560A; }
+  .tag-ga4  { background: #e8f5e9; color: #1a7a3c; }
+  .tag-test { background: #f3e8ff; color: #5B4FCF; }
+  .item.done label { text-decoration: line-through; color: #999; }
+  .code { background: #1E1E2E; color: #00FF41; font-family: 'Courier New', monospace; font-size: 11.5px; padding: 10px 14px; border-radius: 6px; margin: 4px 0 2px 30px; white-space: pre-wrap; word-break: break-all; }
+  .note { background: #FFF8E1; border-left: 3px solid #E07B00; padding: 7px 12px; border-radius: 0 6px 6px 0; margin: 4px 0 2px 30px; font-size: 12.5px; color: #5a4000; }
+  .progress-bar-wrap { background: #e2e8f0; border-radius: 99px; height: 10px; margin-bottom: 20px; }
+  .progress-bar { background: linear-gradient(90deg, #0E7C7B, #1B2A4A); height: 10px; border-radius: 99px; transition: width 0.4s; }
+  .progress-label { text-align: right; font-size: 12px; color: #6C757D; margin-top: 4px; margin-bottom: 16px; }
+  .done-banner { display: none; background: linear-gradient(135deg, #1B2A4A, #0E7C7B); color: white; text-align: center; padding: 20px; border-radius: 10px; margin-top: 16px; font-size: 18px; font-weight: bold; }
+  @media print { body { background: white; padding: 10px; } .phase { box-shadow: none; border: 1px solid #ddd; } }
+</style>
+</head>
+<body>
+
+<h1>🚀 GTM + GA4 — Project Checklist</h1>
+<p class="subtitle">istanbulyerelhaberler.com &nbsp;·&nbsp; Tick each item as you complete it</p>
+
+<div class="progress-bar-wrap"><div class="progress-bar" id="bar" style="width:0%"></div></div>
+<div class="progress-label" id="prog">0 of 24 done</div>
+
+<!-- PHASE 1 -->
+<div class="phase p1">
+  <div class="phase-header">📦 Phase 1 — Install GTM Snippets on Site <span class="badge">2 tasks</span></div>
+  <div class="items">
+    <div class="item" id="i1">
+      <input type="checkbox" id="c1" onchange="tick('i1')">
+      <label for="c1">Paste Snippet A inside <code>&lt;head&gt;</code> (replace GTM-XXXXXXX with your real ID) <span class="tag tag-code">CODE</span>
+        <div class="code">&lt;!-- Google Tag Manager --&gt;
+&lt;script&gt;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');&lt;/script&gt;
+&lt;!-- End Google Tag Manager --&gt;</div>
+      </label>
+    </div>
+    <div class="item" id="i2">
+      <input type="checkbox" id="c2" onchange="tick('i2')">
+      <label for="c2">Paste Snippet B immediately after <code>&lt;body&gt;</code> opening tag <span class="tag tag-code">CODE</span>
+        <div class="code">&lt;!-- Google Tag Manager (noscript) --&gt;
+&lt;noscript&gt;&lt;iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&lt;/noscript&gt;
+&lt;!-- End Google Tag Manager (noscript) --&gt;</div>
+        <div class="note">✅ Verify: view page source and search "googletagmanager" — it should appear twice.</div>
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="phase p2">
+  <div class="phase-header">⚙️ Phase 2 — Configure GTM (Variables → Triggers → Tags → Publish) <span class="badge">17 tasks</span></div>
+  <div class="items">
+
+    <div class="item" id="i3">
+      <input type="checkbox" id="c3" onchange="tick('i3')">
+      <label for="c3"><b>Enable Built-in Variables</b> — GTM &gt; Variables &gt; Built-In Variables &gt; Configure <span class="tag tag-gtm">GTM</span>
+        <div class="note">Enable: Click Element, Click Classes, Click ID, Click Text, Click URL, Form Element, Form Classes, Form ID, Scroll Depth Threshold, Page URL, Page Path, Page Hostname</div>
+      </label>
+    </div>
+
+    <div class="item" id="i4">
+      <input type="checkbox" id="c4" onchange="tick('i4')">
+      <label for="c4">Create Variable: <b>GA4 Measurement ID</b> — Type: Constant — Value: <code>G-XXXXXXXXXX</code> (your real ID) <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i5">
+      <input type="checkbox" id="c5" onchange="tick('i5')">
+      <label for="c5">Create Variable: <b>Outbound Click URL</b> — Type: Auto-Event Variable → Click URL <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i6">
+      <input type="checkbox" id="c6" onchange="tick('i6')">
+      <label for="c6">Create Trigger: <b>Trigger – All Pages</b> — Type: Page View — Fire On: All Page Views <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i7">
+      <input type="checkbox" id="c7" onchange="tick('i7')">
+      <label for="c7">Create Trigger: <b>Trigger – Newsletter Submit</b> — Type: Form Submission — Fire on Some Forms — Condition: Form Classes contains <code>newsletter</code> OR Form ID contains <code>subscribe</code> <span class="tag tag-gtm">GTM</span>
+        <div class="note">💡 Right-click your form → Inspect to find the correct class or ID to use here.</div>
+      </label>
+    </div>
+
+    <div class="item" id="i8">
+      <input type="checkbox" id="c8" onchange="tick('i8')">
+      <label for="c8">Create Trigger: <b>Trigger – Newsletter Button Click</b> — Type: Click All Elements — Condition: Click Text contains <code>Abone</code> OR Click Classes contains <code>newsletter-btn</code> <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i9">
+      <input type="checkbox" id="c9" onchange="tick('i9')">
+      <label for="c9">Create Trigger: <b>Trigger – Outbound Links</b> — Type: Click Just Links — Condition: Click URL does not contain <code>istanbulyerelhaberler.com</code> — Wait for Tags: 2000ms <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i10">
+      <input type="checkbox" id="c10" onchange="tick('i10')">
+      <label for="c10">Create Trigger: <b>Trigger – Scroll Depth</b> — Type: Scroll Depth — Vertical: 25, 50, 75, 90 — Fire On: All Pages <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i11">
+      <input type="checkbox" id="c11" onchange="tick('i11')">
+      <label for="c11">Create Tag: <b>GA4 – Configuration</b> — Type: Google Tag — ID: <code>{{GA4 Measurement ID}}</code> — Send Page View: ON — Trigger: All Pages <span class="tag tag-gtm">GTM</span>
+        <div class="note">⚠️ Do NOT also have the GA4 snippet in your HTML — that causes duplicate data!</div>
+      </label>
+    </div>
+
+    <div class="item" id="i12">
+      <input type="checkbox" id="c12" onchange="tick('i12')">
+      <label for="c12">Create Tag: <b>GA4 – Event: newsletter_signup</b> — Event Name: <code>newsletter_signup</code> — Param: method = form_submission — Trigger: Newsletter Submit <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i13">
+      <input type="checkbox" id="c13" onchange="tick('i13')">
+      <label for="c13">Create Tag: <b>GA4 – Event: newsletter_button_click</b> — Event Name: <code>newsletter_button_click</code> — Param: button_text = <code>{{Click Text}}</code> — Trigger: Newsletter Button Click <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i14">
+      <input type="checkbox" id="c14" onchange="tick('i14')">
+      <label for="c14">Create Tag: <b>GA4 – Event: outbound_click</b> — Event Name: <code>outbound_click</code> — Params: link_url = <code>{{Outbound Click URL}}</code> — Trigger: Outbound Links <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i15">
+      <input type="checkbox" id="c15" onchange="tick('i15')">
+      <label for="c15">Create Tag: <b>GA4 – Event: scroll_milestone</b> — Event Name: <code>scroll_milestone</code> — Param: percent_scrolled = <code>{{Scroll Depth Threshold}}</code> — Trigger: Scroll Depth <span class="tag tag-gtm">GTM</span></label>
+    </div>
+
+    <div class="item" id="i16">
+      <input type="checkbox" id="c16" onchange="tick('i16')">
+      <label for="c16"><b>Publish the GTM Container</b> — Click Submit → add version name "Initial GA4 implementation" → Publish <span class="tag tag-gtm">GTM</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="phase p3">
+  <div class="phase-header">📊 Phase 3 — Build GA4 Reports <span class="badge">2 tasks</span></div>
+  <div class="items">
+    <div class="item" id="i17">
+      <input type="checkbox" id="c17" onchange="tick('i17')">
+      <label for="c17">GA4 &gt; Explore &gt; Path Exploration — Save as <b>"Navigation Flow — İstanbul Yerel Haberler"</b> <span class="tag tag-ga4">GA4</span>
+        <div class="note">💡 Try changing Start Point to "Ending Point" on a popular article to see how people discover it.</div>
+      </label>
+    </div>
+    <div class="item" id="i18">
+      <input type="checkbox" id="c18" onchange="tick('i18')">
+      <label for="c18">GA4 &gt; Explore &gt; Funnel Exploration — 4 steps: session_start → scroll_milestone → newsletter_button_click → newsletter_signup — Save as <b>"Newsletter Conversion Funnel"</b> <span class="tag tag-ga4">GA4</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 4 -->
+<div class="phase p4">
+  <div class="phase-header">🔍 Phase 4 — Validate Everything <span class="badge">7 tasks</span></div>
+  <div class="items">
+    <div class="item" id="i19">
+      <input type="checkbox" id="c19" onchange="tick('i19')">
+      <label for="c19">GTM &gt; Preview → enter site URL → Connect → Tag Assistant opens <span class="tag tag-test">TEST</span></label>
+    </div>
+    <div class="item" id="i20">
+      <input type="checkbox" id="c20" onchange="tick('i20')">
+      <label for="c20">Load an article page → confirm <b>GA4 – Configuration</b> tag fires &amp; <code>page_view</code> appears in Summary <span class="tag tag-test">TEST</span></label>
+    </div>
+    <div class="item" id="i21">
+      <input type="checkbox" id="c21" onchange="tick('i21')">
+      <label for="c21">Click newsletter Subscribe button → confirm <b>newsletter_button_click</b> fires <span class="tag tag-test">TEST</span></label>
+    </div>
+    <div class="item" id="i22">
+      <input type="checkbox" id="c22" onchange="tick('i22')">
+      <label for="c22">Submit newsletter form → confirm <b>newsletter_signup</b> fires <span class="tag tag-test">TEST</span></label>
+    </div>
+    <div class="item" id="i23">
+      <input type="checkbox" id="c23" onchange="tick('i23')">
+      <label for="c23">Click an external link → confirm <b>outbound_click</b> fires with correct <code>link_url</code> parameter <span class="tag tag-test">TEST</span></label>
+    </div>
+    <div class="item" id="i24">
+      <input type="checkbox" id="c24" onchange="tick('i24')">
+      <label for="c24">Scroll to bottom of a long article → confirm <b>scroll_milestone</b> fires at 25, 50, 75, 90 <span class="tag tag-test">TEST</span></label>
+    </div>
+    <div class="item" id="i25">
+      <input type="checkbox" id="c25" onchange="tick('i25')">
+      <label for="c25">GA4 &gt; Admin &gt; DebugView → confirm all 5 event types appear in real-time as you test <span class="tag tag-test">TEST</span>
+        <div class="note">✅ All 7 validation steps passing = project complete! Standard reports populate within 24–48hrs.</div>
+      </label>
+    </div>
+  </div>
+</div>
+
+<div class="done-banner" id="doneBanner">🎉 All done! Your GA4 data is flowing. Check reports tomorrow morning.</div>
+
+<script>
+  const TOTAL = 25;
+  function tick(id) {
+    const el = document.getElementById(id);
+    const cb = el.querySelector('input');
+    if (cb.checked) el.classList.add('done'); else el.classList.remove('done');
+    updateProgress();
+  }
+  function updateProgress() {
+    const checked = document.querySelectorAll('input[type=checkbox]:checked').length;
+    const pct = Math.round((checked / TOTAL) * 100);
+    document.getElementById('bar').style.width = pct + '%';
+    document.getElementById('prog').textContent = checked + ' of ' + TOTAL + ' done (' + pct + '%)';
+    document.getElementById('doneBanner').style.display = checked === TOTAL ? 'block' : 'none';
+  }
+</script>
+</body>
+</html>
